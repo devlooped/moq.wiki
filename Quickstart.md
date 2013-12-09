@@ -2,6 +2,7 @@ Moq is intended to be simple to use, strong typed (no magic strings!, and theref
 
 ## Methods
 
+```csharp
 	var mock = new Mock<IFoo>();
 	mock.Setup(foo => foo.DoSomething("ping")).Returns(true);
 
@@ -41,9 +42,11 @@ Moq is intended to be simple to use, strong typed (no magic strings!, and theref
 		.Callback(() => calls++);
 	// returns 0 on first invocation, 1 on the next, and so on
 	Console.WriteLine(mock.Object.GetCountThing());
+```
 
 ## Matching Arguments
 
+```csharp
 	// any value
 	mock.Setup(foo => foo.DoSomething(It.IsAny<string>())).Returns(true);
 
@@ -58,9 +61,11 @@ Moq is intended to be simple to use, strong typed (no magic strings!, and theref
 
 	// matching regex
 	mock.Setup(x => x.DoSomething(It.IsRegex("[a-d]+", RegexOptions.IgnoreCase))).Returns("foo");
+```
 
 ## Properties
 
+```csharp
 	mock.Setup(foo => foo.Name).Returns("bar");
 
 
@@ -72,9 +77,11 @@ Moq is intended to be simple to use, strong typed (no magic strings!, and theref
 
 	// or verify the setter directly
 	mock.VerifySet(foo => foo.Name = "foo");
+```
 
 * Setup a property so that it will automatically start tracking its value (also known as Stub):
 
+```csharp
 	// start "tracking" sets/gets to this property
 	mock.SetupProperty(f => f.Name);
 
@@ -91,7 +98,7 @@ Moq is intended to be simple to use, strong typed (no magic strings!, and theref
 	// New value set which changes the initial value
 	foo.Name = "bar";
 	Assert.Equal("bar", foo.Name);
-
+```
 
 * Stub all properties on a mock (not available on Silverlight):
 
@@ -99,6 +106,7 @@ Moq is intended to be simple to use, strong typed (no magic strings!, and theref
 
 ## Events
 
+```csharp
 	// Raising an event on the mock
 	mock.Raise(m => m.FooEvent += null, new FooEventArgs(fooValue));
 
@@ -121,14 +129,15 @@ Moq is intended to be simple to use, strong typed (no magic strings!, and theref
 	...
 	// Raise passing the custom arguments expected by the event delegate
 	mock.Raise(foo => foo.MyEvent += null, 25, true);
+```
 
 ## Callbacks
 
+```csharp
 	var mock = new Mock<IFoo>();
 	mock.Setup(foo => foo.Execute("ping"))
 		.Returns(true)
 		.Callback(() => calls++);
-
 
 	// access invocation arguments
 	mock.Setup(foo => foo.Execute(It.IsAny<string>()))
@@ -150,9 +159,11 @@ Moq is intended to be simple to use, strong typed (no magic strings!, and theref
 		.Callback(() => Console.WriteLine("Before returns"))
 		.Returns(true)
 		.Callback(() => Console.WriteLine("After returns"));
+```
 
 ## Verification
 
+```csharp
 	mock.Verify(foo => foo.Execute("ping"));
 
 	// Verify with custom error message for failure
@@ -174,6 +185,7 @@ Moq is intended to be simple to use, strong typed (no magic strings!, and theref
 
 	// Verify setter with an argument matcher
 	mock.VerifySet(foo => foo.Value = It.IsInRange(1, 5, Range.Inclusive));
+```
 
 ## Customizing Mock Behavior
 
@@ -187,6 +199,7 @@ Moq is intended to be simple to use, strong typed (no magic strings!, and theref
 
 * Make an automatic recursive mock: a mock that will return a new mock for every member that doesn't have an expectation and whose return value can be mocked (i.e. it is not a value type)
 
+```csharp
 	var mock = new Mock<IFoo> { DefaultValue = DefaultValue.Mock };
 	// default is DefaultValue.Empty
 	
@@ -198,9 +211,11 @@ Moq is intended to be simple to use, strong typed (no magic strings!, and theref
 	// set further expectations on it if we want
 	var barMock = Mock.Get(value);
 	barMock.Setup(b => b.Submit()).Returns(true);
+```
 
 * Centralizing mock instance creation and management: you can create and verify all mocks in a single place by using a MockFactory, which allows setting the MockBehavior, its CallBase and DefaultValue consistently
 
+```csharp
 	var factory = new MockFactory(MockBehavior.Strict) { DefaultValue = DefaultValue.Mock };
 	
 	// Create a mock using the factory settings
@@ -211,11 +226,13 @@ Moq is intended to be simple to use, strong typed (no magic strings!, and theref
 	
 	// Verify all verifiable expectations on all mocks created through the factory
 	factory.Verify();
+```
 
 ## Miscellaneous
 
 * Setting expectations for protected members (you can't get intellisense for these, so you access them using the member name as a string):
 
+```csharp
 	// at the top of the test fixture
 	using Moq.Protected()
 
@@ -231,9 +248,11 @@ Moq is intended to be simple to use, strong typed (no magic strings!, and theref
 	    .Setup<string>("Execute",
 	        ItExpr.IsAny<string>())
 	    .Returns(true);
+```
 
 ## Advanced Features
 
+```csharp
 	// get mock from a mocked instance
 	IFoo foo = // get mock instance somehow
 	var fooMock = Mock.Get(foo);
@@ -254,6 +273,7 @@ Moq is intended to be simple to use, strong typed (no magic strings!, and theref
 	{ 
 	  return Match.Create<string>(s => !String.IsNullOrEmpty(s) && s.Length > 100);
 	}
+```
 
 * Mocking internal types of another project: add the following assembly attribute (typically to the AssemblyInfo.cs) to the project containing the internal types:
 
