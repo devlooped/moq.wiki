@@ -1,1 +1,1 @@
-Welcome to the moq4 wiki!
+Check out the [Quickstart](Quickstart)!
