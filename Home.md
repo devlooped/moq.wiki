@@ -1,1 +1,1 @@
-Check out the [Quickstart](Quickstart)!
+Check out the [Quickstart](/Moq/moq4/wiki/Quickstart)!
