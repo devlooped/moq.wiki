@@ -1,5 +1,38 @@
 Moq is intended to be simple to use, strong typed (no magic strings!, and therefore full compiler-verified and refactoring-friendly) and minimalistic (while still fully functional!).
 
+## Linq to Mocks
+
+Moq is the one and only mocking framework that allows specifying mock behavior via declarative specification queries. You can think of Linq to Mocks as:
+
+> from the universe of mocks, get me one/those that behave like this (by Fernando Simonazzi)
+
+Keep that query form in mind when reading the specifications:
+
+```csharp
+var services = Mock.Of<IServiceProvider>(sp =>
+    sp.GetService(typeof(IRepository)) == Mock.Of<IRepository>(r => r.IsAuthenticated == true) &&
+    sp.GetService(typeof(IAuthentication)) == Mock.Of<IAuthentication>(a => a.AuthenticationType == "OAuth"));
+
+// Multiple setups on a single mock and its recursive mocks
+ControllerContext context = Mock.Of<ControllerContext>(ctx =>
+     ctx.HttpContext.User.Identity.Name == "kzu" &&
+     ctx.HttpContext.Request.IsAuthenticated == true &&
+     ctx.HttpContext.Request.Url == new Uri("http://moqthis.com") &&
+     ctx.HttpContext.Response.ContentType == "application/xml");
+
+// Setting up multiple chained mocks:
+var context = Mock.Of<ControllerContext>(ctx =>
+     ctx.HttpContext.Request.Url == new Uri("http://moqthis.me") &&
+     ctx.HttpContext.Response.ContentType == "application/xml" &&
+     // Chained mock specification
+     ctx.HttpContext.GetSection("server") == Mock.Of<ServerSection>(config =>
+         config.Server.ServerUrl == new Uri("http://moqthis.com/api"));
+```
+
+Linq to Mocks is great for quickly stubbing out dependencies that typically don't need further verification. If you do need to verify later some invocation on those mocks, you can easily retrieve them with `Mock.Get(instance)`.
+
+Traditional imperative mocking is also fully supported.
+
 ## Methods
 
 ```csharp
