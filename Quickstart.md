@@ -236,7 +236,7 @@ mock.VerifySet(foo => foo.Value = It.IsInRange(1, 5, Range.Inclusive));
 
   ```csharp
   // at the top of the test fixture
-  using Moq.Protected()
+  using Moq.Protected;
   
   // in the test
   var mock = new Mock<CommandBase>();
