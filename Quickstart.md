@@ -29,7 +29,7 @@ mock.Setup(x => x.DoSomething(It.IsAny<string>()))
 
 // throwing when invoked
 mock.Setup(foo => foo.DoSomething("reset")).Throws<InvalidOperationException>();
-mock.Setup(foo => foo.DoSomething("")).Throws(new ArgumentException("command");
+mock.Setup(foo => foo.DoSomething("")).Throws(new ArgumentException("command"));
 
 
 // lazy evaluating return value
