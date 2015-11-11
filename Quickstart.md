@@ -1,6 +1,9 @@
 Moq is intended to be simple to use, strong typed (no magic strings!, and therefore full compiler-verified and refactoring-friendly) and minimalistic (while still fully functional!).
 
-
+Assumption:
+public interface IFoo {
+   public bool DoSomething();
+}
 
 ## Methods
 
