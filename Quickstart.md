@@ -1,13 +1,15 @@
 Moq is intended to be simple to use, strong typed (no magic strings!, and therefore full compiler-verified and refactoring-friendly) and minimalistic (while still fully functional!).
 
-Assumption:
-public interface IFoo {
-   public bool DoSomething();
-}
 
 ## Methods
 
 ```csharp
+
+// Assumptions:
+public interface IFoo {
+   public bool DoSomething();
+}
+
 var mock = new Mock<IFoo>();
 mock.Setup(foo => foo.DoSomething("ping")).Returns(true);
 
