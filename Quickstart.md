@@ -7,7 +7,8 @@ Moq is intended to be simple to use, strong typed (no magic strings!, and theref
 
 // Assumptions:
 public interface IFoo {
-   public bool DoSomething();
+   public bool DoSomething(string);
+   public bool TryParse(string, out string));
 }
 
 var mock = new Mock<IFoo>();
