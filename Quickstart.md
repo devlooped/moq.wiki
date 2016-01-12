@@ -183,6 +183,7 @@ mock.Verify(foo => foo.Execute("ping"), Times.Never());
 // Called at least once
 mock.Verify(foo => foo.Execute("ping"), Times.AtLeastOnce());
 
+// Verify getter invocation, regardless of value.
 mock.VerifyGet(foo => foo.Name);
 
 // Verify setter invocation, regardless of value.
