@@ -4,6 +4,7 @@ Moq is intended to be simple to use, strong typed (no magic strings!, and theref
 ## Methods
 
 ```csharp
+using Moq;
 
 // Assumptions:
 public interface IFoo {
