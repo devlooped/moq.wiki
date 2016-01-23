@@ -300,6 +300,7 @@ public string IsLarge()
 
 ----
 **Note**: when you need to pass the mock for consumption, you must use the `mock.Object` accessor as a consequence of a C# compiler restriction (vote to get it removed [at Microsoft Connect](https://connect.microsoft.com/VisualStudio/feedback/ViewFeedback.aspx?FeedbackID=318122))
+**Note2**: above link is currently dead.  Last checked 2016-01-23.
 
 ## Linq to Mocks
 
