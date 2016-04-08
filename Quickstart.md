@@ -7,9 +7,18 @@ Moq is intended to be simple to use, strong typed (no magic strings!, and theref
 using Moq;
 
 // Assumptions:
+public class Bar 
+{
+   // Bar implementation
+}
+
 public interface IFoo {
-   public bool DoSomething(string);
-   public bool TryParse(string, out string));
+   bool DoSomething(string);
+   string DoSomethingStringy(string);
+   bool TryParse(string, out string);
+   bool Submit(ref Bar);
+   int GetCount();
+   int GetCountThing();
 }
 
 var mock = new Mock<IFoo>();
@@ -29,12 +38,12 @@ mock.Setup(foo => foo.Submit(ref instance)).Returns(true);
 
 
 // access invocation arguments when returning a value
-mock.Setup(x => x.DoSomething(It.IsAny<string>()))
+mock.Setup(x => x.DoSomethingStringy(It.IsAny<string>()))
 		.Returns((string s) => s.ToLower());
 // Multiple parameters overloads available
 
 
-// throwing when invoked
+// throwing when invoked with specific parameters
 mock.Setup(foo => foo.DoSomething("reset")).Throws<InvalidOperationException>();
 mock.Setup(foo => foo.DoSomething("")).Throws(new ArgumentException("command"));
 
