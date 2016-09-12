@@ -120,7 +120,9 @@ Assert.Equal("bar", foo.Name);
 
 * Stub all properties on a mock (not available on Silverlight):
 
-  	mock.SetupAllProperties();
+```csharp
+mock.SetupAllProperties();
+```
 
 ## Events
 
@@ -210,11 +212,15 @@ mock.VerifySet(foo => foo.Value = It.IsInRange(1, 5, Range.Inclusive));
 
 * Make mock behave like a "true Mock", raising exceptions for anything that doesn't have a corresponding expectation: in Moq slang a "Strict" mock; default behavior is "Loose" mock, which never throws and returns default values or empty arrays, enumerables, etc. if no expectation is set for a member
 
-	  var mock = new Mock<IFoo>(MockBehavior.Strict);
+  ```csharp
+  var mock = new Mock<IFoo>(MockBehavior.Strict);
+  ```
 
 * Invoke base class implementation if no expectation overrides the member (a.k.a. "Partial Mocks" in Rhino Mocks): default is false. (*this is required if you are mocking Web/Html controls in System.Web!*)
 
-	  var mock = new Mock<IFoo> { CallBase = true };
+  ```csharp
+  var mock = new Mock<IFoo> { CallBase = true };
+  ```
 
 * Make an automatic recursive mock: a mock that will return a new mock for every member that doesn't have an expectation and whose return value can be mocked (i.e. it is not a value type)
 
