@@ -238,19 +238,19 @@ mock.VerifySet(foo => foo.Value = It.IsInRange(1, 5, Range.Inclusive));
   barMock.Setup(b => b.Submit()).Returns(true);
   ```
 
-* Centralizing mock instance creation and management: you can create and verify all mocks in a single place by using a MockFactory, which allows setting the MockBehavior, its CallBase and DefaultValue consistently
+* Centralizing mock instance creation and management: you can create and verify all mocks in a single place by using a MockRepository, which allows setting the MockBehavior, its CallBase and DefaultValue consistently
 
   ```csharp
-  var factory = new MockFactory(MockBehavior.Strict) { DefaultValue = DefaultValue.Mock };
+  var repository = new MockRepository(MockBehavior.Strict) { DefaultValue = DefaultValue.Mock };
   
-  // Create a mock using the factory settings
-  var fooMock = factory.Create<IFoo>();
+  // Create a mock using the repository settings
+  var fooMock = repository.Create<IFoo>();
   
-  // Create a mock overriding the factory settings
-  var barMock = factory.Create<IBar>(MockBehavior.Loose);
+  // Create a mock overriding the repository settings
+  var barMock = repository.Create<IBar>(MockBehavior.Loose);
   
-  // Verify all verifiable expectations on all mocks created through the factory
-  factory.Verify();
+  // Verify all verifiable expectations on all mocks created through the repository
+  repository.Verify();
   ```
 
 ## Miscellaneous
