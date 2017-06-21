@@ -255,6 +255,18 @@ mock.VerifySet(foo => foo.Value = It.IsInRange(1, 5, Range.Inclusive));
 
 ## Miscellaneous
 
+* Setting up a member to return different values / throw exceptions on sequential calls:
+
+  ```csharp
+  var mock = new Mock<IFoo>();
+  mock.SetupSequence(f => f.GetCount())
+      .Returns(3)  // will be returned on 1st invocation
+      .Returns(2)  // will be returned on 2nd invocation
+      .Returns(1)  // will be returned on 3rd invocation
+      .Returns(0)  // will be returned on 4th invocation
+      .Throws(new InvalidOperationException());  // will be thrown on 5th invocation
+  ```
+
 * Setting expectations for protected members (you can't get intellisense for these, so you access them using the member name as a string):
 
   ```csharp
