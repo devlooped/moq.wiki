@@ -13,10 +13,10 @@ public class Bar
 }
 
 public interface IFoo {
-   bool DoSomething(string);
-   string DoSomethingStringy(string);
-   bool TryParse(string, out string);
-   bool Submit(ref Bar);
+   bool DoSomething(string value);
+   string DoSomethingStringy(string value);
+   bool TryParse(string value, out string outputValue);
+   bool Submit(ref Bar bar);
    int GetCount();
    int GetCountThing();
 }
