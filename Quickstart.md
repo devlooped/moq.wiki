@@ -49,6 +49,7 @@ mock.Setup(foo => foo.DoSomething("")).Throws(new ArgumentException("command"));
 
 
 // lazy evaluating return value
+var count = 1;
 mock.Setup(foo => foo.GetCount()).Returns(() => count);
 
 
