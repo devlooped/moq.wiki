@@ -10,6 +10,7 @@ using Moq;
 
 public interface IFoo
 {
+    Bar Bar { get; set; }
     string Name { get; set; }
     int Value { get; set; }
     bool DoSomething(string value);
