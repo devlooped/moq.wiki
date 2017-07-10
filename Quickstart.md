@@ -169,7 +169,7 @@ var mock = new Mock<IFoo>();
 var calls = 0;
 var callArgs = new List<string>();
 
-mock.Setup(foo => foo.Execute("ping"))
+mock.Setup(foo => foo.DoSomething("ping"))
 	.Returns(true)
 	.Callback(() => calls++);
 
