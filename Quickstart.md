@@ -310,23 +310,23 @@ mock.VerifySet(foo => foo.Value = It.IsInRange(1, 5, Range.Inclusive));
 // get mock from a mocked instance
 IFoo foo = // get mock instance somehow
 var fooMock = Mock.Get(foo);
-fooMock.Setup(f => f.Submit()).Returns(true);
+fooMock.Setup(f => f.GetCount()).Returns(42);
 
 
 // implementing multiple interfaces in mock
-var foo = new Mock<IFoo>();
-var disposableFoo = foo.As<IDisposable>();
+var mock = new Mock<IFoo>();
+var disposableFoo = mock.As<IDisposable>();
 // now the IFoo mock also implements IDisposable :)
-disposableFoo.Setup(df => df.Dispose());
+disposableFoo.Setup(disposable => disposable.Dispose());
 
-//implementing multiple interfaces in single mock
-var foo = new Mock<IFoo>();
-foo.Setup(f => f.Bar()).Returns("Hello World");
-foo.As<IDisposable>().Setup(df => df.Dispose());
+// implementing multiple interfaces in single mock
+var mock = new Mock<IFoo>();
+mock.Setup(foo => foo.Name).Returns("Fred");
+mock.As<IDisposable>().Setup(disposable => disposable.Dispose());
 
 
 // custom matchers
-mock.Setup(foo => foo.Submit(IsLarge())).Throws<ArgumentException>();
+mock.Setup(foo => foo.DoSomething(IsLarge())).Throws<ArgumentException>();
 ...
 public string IsLarge() 
 { 
