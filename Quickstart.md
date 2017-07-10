@@ -19,6 +19,7 @@ public interface IFoo
    bool TryParse(string value, out string outputValue);
    bool Submit(ref Bar bar);
    int GetCount();
+   bool Add(int value);
 }
 
 var mock = new Mock<IFoo>();
@@ -79,7 +80,7 @@ mock.Setup(foo => foo.Add(It.IsInRange<int>(0, 10, Range.Inclusive))).Returns(tr
 
 
 // matching regex
-mock.Setup(x => x.DoSomething(It.IsRegex("[a-d]+", RegexOptions.IgnoreCase))).Returns("foo");
+mock.Setup(x => x.DoSomethingStringy(It.IsRegex("[a-d]+", RegexOptions.IgnoreCase))).Returns("foo");
 ```
 
 ## Properties
