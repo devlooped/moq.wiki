@@ -12,6 +12,7 @@ public interface IFoo
 {
     string Name { get; set; }
     bool DoSomething(string value);
+    bool DoSomething(int number, string value);
     string DoSomethingStringy(string value);
     bool TryParse(string value, out string outputValue);
     bool Submit(ref Bar bar);
@@ -165,27 +166,30 @@ mock.Raise(foo => foo.MyEvent += null, 25, true);
 
 ```csharp
 var mock = new Mock<IFoo>();
+var calls = 0;
+var callArgs = new List<string>();
+
 mock.Setup(foo => foo.Execute("ping"))
 	.Returns(true)
 	.Callback(() => calls++);
 
 // access invocation arguments
-mock.Setup(foo => foo.Execute(It.IsAny<string>()))
+mock.Setup(foo => foo.DoSomething(It.IsAny<string>()))
 	.Returns(true)
-	.Callback((string s) => calls.Add(s));
+	.Callback((string s) => callArgs.Add(s));
 
 // alternate equivalent generic method syntax
-mock.Setup(foo => foo.Execute(It.IsAny<string>()))
+mock.Setup(foo => foo.DoSomething(It.IsAny<string>()))
 	.Returns(true)
-	.Callback<string>(s => calls.Add(s));
+	.Callback<string>(s => callArgs.Add(s));
 
 // access arguments for methods with multiple parameters
-mock.Setup(foo => foo.Execute(It.IsAny<int>(), It.IsAny<string>()))
+mock.Setup(foo => foo.DoSomething(It.IsAny<int>(), It.IsAny<string>()))
 	.Returns(true)
-	.Callback<int, string>((i, s) => calls.Add(s));
+	.Callback<int, string>((i, s) => callArgs.Add(s));
 
 // callbacks can be specified before and after invocation
-mock.Setup(foo => foo.Execute("ping"))
+mock.Setup(foo => foo.DoSomething("ping"))
 	.Callback(() => Console.WriteLine("Before returns"))
 	.Returns(true)
 	.Callback(() => Console.WriteLine("After returns"));
