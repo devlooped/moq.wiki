@@ -21,12 +21,13 @@ public interface IFoo
     bool Add(int value);
 }
 
-public partial class Bar 
+public class Bar 
 {
     public virtual Baz Baz { get; set; }
+    public virtual bool Submit() { return false; }
 }
 
-public partial class Baz
+public class Baz
 {
     public virtual string Name { get; set; }
 }
@@ -243,8 +244,8 @@ mock.VerifySet(foo => foo.Value = It.IsInRange(1, 5, Range.Inclusive));
   var mock = new Mock<IFoo> { DefaultValue = DefaultValue.Mock };
   // default is DefaultValue.Empty
   
-  // this property access would return a new mock of IBar as it's "mock-able"
-  IBar value = mock.Object.Bar;
+  // this property access would return a new mock of Bar as it's "mock-able"
+  Bar value = mock.Object.Bar;
   
   // the returned mock is reused, so further accesses to the property return 
   // the same mock instance. this allows us to also use this instance to 
@@ -262,7 +263,7 @@ mock.VerifySet(foo => foo.Value = It.IsInRange(1, 5, Range.Inclusive));
   var fooMock = repository.Create<IFoo>();
   
   // Create a mock overriding the repository settings
-  var barMock = repository.Create<IBar>(MockBehavior.Loose);
+  var barMock = repository.Create<Bar>(MockBehavior.Loose);
   
   // Verify all verifiable expectations on all mocks created through the repository
   repository.Verify();
