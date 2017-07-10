@@ -11,6 +11,7 @@ using Moq;
 public interface IFoo
 {
     string Name { get; set; }
+    int Value { get; set; }
     bool DoSomething(string value);
     bool DoSomething(int number, string value);
     string DoSomethingStringy(string value);
@@ -198,16 +199,16 @@ mock.Setup(foo => foo.DoSomething("ping"))
 ## Verification
 
 ```csharp
-mock.Verify(foo => foo.Execute("ping"));
+mock.Verify(foo => foo.DoSomething("ping"));
 
 // Verify with custom error message for failure
-mock.Verify(foo => foo.Execute("ping"), "When doing operation X, the service should be pinged always");
+mock.Verify(foo => foo.DoSomething("ping"), "When doing operation X, the service should be pinged always");
 
 // Method should never be called
-mock.Verify(foo => foo.Execute("ping"), Times.Never());
+mock.Verify(foo => foo.DoSomething("ping"), Times.Never());
 
 // Called at least once
-mock.Verify(foo => foo.Execute("ping"), Times.AtLeastOnce());
+mock.Verify(foo => foo.DoSomething("ping"), Times.AtLeastOnce());
 
 // Verify getter invocation, regardless of value.
 mock.VerifyGet(foo => foo.Name);
