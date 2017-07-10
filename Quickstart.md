@@ -7,20 +7,28 @@ Moq is intended to be simple to use, strongly typed (no magic strings!, and ther
 using Moq;
 
 // Assumptions:
-public class Bar 
-{
-   // Bar implementation
-}
 
 public interface IFoo
 {
-   bool DoSomething(string value);
-   string DoSomethingStringy(string value);
-   bool TryParse(string value, out string outputValue);
-   bool Submit(ref Bar bar);
-   int GetCount();
-   bool Add(int value);
+    string Name { get; set; }
+    bool DoSomething(string value);
+    string DoSomethingStringy(string value);
+    bool TryParse(string value, out string outputValue);
+    bool Submit(ref Bar bar);
+    int GetCount();
+    bool Add(int value);
 }
+
+public partial class Bar 
+{
+    public virtual Baz Baz { get; set; }
+}
+
+public partial class Baz
+{
+    public virtual string Name { get; set; }
+}
+
 
 var mock = new Mock<IFoo>();
 mock.Setup(foo => foo.DoSomething("ping")).Returns(true);
