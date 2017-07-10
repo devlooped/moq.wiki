@@ -12,13 +12,13 @@ public class Bar
    // Bar implementation
 }
 
-public interface IFoo {
+public interface IFoo
+{
    bool DoSomething(string value);
    string DoSomethingStringy(string value);
    bool TryParse(string value, out string outputValue);
    bool Submit(ref Bar bar);
    int GetCount();
-   int GetCountThing();
 }
 
 var mock = new Mock<IFoo>();
@@ -56,11 +56,11 @@ mock.Setup(foo => foo.GetCount()).Returns(() => count);
 // returning different values on each invocation
 var mock = new Mock<IFoo>();
 var calls = 0;
-mock.Setup(foo => foo.GetCountThing())
+mock.Setup(foo => foo.GetCount())
 	.Returns(() => calls)
 	.Callback(() => calls++);
 // returns 0 on first invocation, 1 on the next, and so on
-Console.WriteLine(mock.Object.GetCountThing());
+Console.WriteLine(mock.Object.GetCount());
 ```
 
 ## Matching Arguments
