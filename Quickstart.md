@@ -83,6 +83,10 @@ Console.WriteLine(mock.Object.GetCount());
 mock.Setup(foo => foo.DoSomething(It.IsAny<string>())).Returns(true);
 
 
+// any value passed in a `ref` parameter (requires Moq 4.8 or later):
+mock.Setup(foo => foo.Submit(ref It.Ref<Bar>.IsAny)).Returns(true);
+
+
 // matching Func<int>, lazy evaluated
 mock.Setup(foo => foo.Add(It.Is<int>(i => i % 2 == 0))).Returns(true); 
 
@@ -173,29 +177,35 @@ var calls = 0;
 var callArgs = new List<string>();
 
 mock.Setup(foo => foo.DoSomething("ping"))
-	.Returns(true)
-	.Callback(() => calls++);
+    .Returns(true)
+    .Callback(() => calls++);
 
 // access invocation arguments
 mock.Setup(foo => foo.DoSomething(It.IsAny<string>()))
-	.Returns(true)
-	.Callback((string s) => callArgs.Add(s));
+    .Returns(true)
+    .Callback((string s) => callArgs.Add(s));
 
 // alternate equivalent generic method syntax
 mock.Setup(foo => foo.DoSomething(It.IsAny<string>()))
-	.Returns(true)
-	.Callback<string>(s => callArgs.Add(s));
+    .Returns(true)
+    .Callback<string>(s => callArgs.Add(s));
 
 // access arguments for methods with multiple parameters
 mock.Setup(foo => foo.DoSomething(It.IsAny<int>(), It.IsAny<string>()))
-	.Returns(true)
-	.Callback<int, string>((i, s) => callArgs.Add(s));
+    .Returns(true)
+    .Callback<int, string>((i, s) => callArgs.Add(s));
 
 // callbacks can be specified before and after invocation
 mock.Setup(foo => foo.DoSomething("ping"))
-	.Callback(() => Console.WriteLine("Before returns"))
-	.Returns(true)
-	.Callback(() => Console.WriteLine("After returns"));
+    .Callback(() => Console.WriteLine("Before returns"))
+    .Returns(true)
+    .Callback(() => Console.WriteLine("After returns"));
+
+// callbacks for methods with `ref` / `out` parameters are possible but require some work (and Moq 4.8 or later):
+delegate void SubmitCallback(ref Bar bar);
+
+mock.Setup(foo => foo.Submit(ref It.Ref<Bar>.IsAny)
+    .Callback(new SubmitCallback((ref Bar bar) => Console.WriteLine("Submitting a Bar!"));
 ```
 
 ## Verification
@@ -223,6 +233,9 @@ mock.VerifySet(foo => foo.Name ="foo");
 
 // Verify setter with an argument matcher
 mock.VerifySet(foo => foo.Value = It.IsInRange(1, 5, Range.Inclusive));
+
+// Verify that no other invocations were made other than those already verified (requires Moq 4.8 or later)
+mock.VerifyNoOtherCalls();
 ```
 
 ## Customizing Mock Behavior
@@ -284,7 +297,7 @@ mock.VerifySet(foo => foo.Value = It.IsInRange(1, 5, Range.Inclusive));
       .Throws(new InvalidOperationException());  // will be thrown on 5th invocation
   ```
 
-* Setting expectations for protected members (you can't get intellisense for these, so you access them using the member name as a string):
+* Setting expectations for protected members (you can't get IntelliSense for these, so you access them using the member name as a string):
 
   ```csharp
   // at the top of the test fixture
@@ -297,12 +310,25 @@ mock.VerifySet(foo => foo.Value = It.IsInRange(1, 5, Range.Inclusive));
        .Returns(5);
   
   // if you need argument matching, you MUST use ItExpr rather than It
-  // planning on improving this for vNext
+  // planning on improving this for vNext (see below for an alternative in Moq 4.8)
   mock.Protected()
       .Setup<string>("Execute",
           ItExpr.IsAny<string>())
       .Returns(true);
   ```
+
+* Moq 4.8 and later allows you to set up protected members through a completely unrelated type that has the same members and thus provides the type information necessary for IntelliSense to work. You can also use this interface to set up protected generic methods and those having by-ref parameters:
+
+   ```csharp
+   interface CommandBaseProtectedMembers
+   {
+       bool Execute(string arg);
+   }
+
+   mock.Protected().As<CommandBaseProtectedMembers>()
+       .Setup(m => m.Execute(It.IsAny<string>()))  // will set up CommandBase.Execute
+       .Returns(true);
+   ```
 
 ## Advanced Features
 
@@ -345,12 +371,28 @@ public string IsLarge()
   [assembly:InternalsVisibleTo("DynamicProxyGenAssembly2")]
   ```
 
+* Starting in Moq 4.8, you can create your own custom default value generation strategies (besides `DefaultValue.Empty` and `DefaultValue.Mock`) by subclassing `DefaultValueProvider`, or, if you want some more convenience, `LookupOrFallbackDefaultValueProvider`:
+
+   ```csharp
+   class MyEmptyDefaultValueProvider : LookupOrFallbackDefaultValueProvider
+   {
+       public MyEmptyDefaultValueProvider()
+       {
+           base.Register(typeof(string), (type, mock) => "?");
+           base.Register(typeof(List<>), (type, mock) => Activator.CreateInstance(type));
+       }
+   }
+
+   var mock = new Mock<IFoo> { DefaultValueProvider = new MyEmptyDefaultValueProvider() };
+   var name = mock.Object.Name;  // => "?"
+   ```
+
 ----
 **Note**: When you pass the mock for consumption, you must pass `mock.Object`, not `mock` itself.
 
-## Linq to Mocks
+## LINQ to Mocks
 
-Moq is the one and only mocking framework that allows specifying mock behavior via declarative specification queries. You can think of Linq to Mocks as:
+Moq is the one and only mocking framework that allows specifying mock behavior via declarative specification queries. You can think of LINQ to Mocks as:
 
 > from the universe of mocks, get me one/those that behave like this (by Fernando Simonazzi)
 
@@ -377,4 +419,4 @@ var context = Mock.Of<ControllerContext>(ctx =>
          config.Server.ServerUrl == new Uri("http://moqthis.com/api"));
 ```
 
-Linq to Mocks is great for quickly stubbing out dependencies that typically don't need further verification. If you do need to verify later some invocation on those mocks, you can easily retrieve them with `Mock.Get(instance)`.
+LINQ to Mocks is great for quickly stubbing out dependencies that typically don't need further verification. If you do need to verify later some invocation on those mocks, you can easily retrieve them with `Mock.Get(instance)`.
