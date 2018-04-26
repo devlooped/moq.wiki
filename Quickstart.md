@@ -313,7 +313,7 @@ mock.VerifyNoOtherCalls();
   // planning on improving this for vNext (see below for an alternative in Moq 4.8)
   mock.Protected()
       .Setup<bool>("Execute",
-          ItExpr.IsAny<bool>())
+          ItExpr.IsAny<string>())
       .Returns(true);
   ```
 
