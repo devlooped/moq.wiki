@@ -312,9 +312,9 @@ mock.VerifyNoOtherCalls();
   // if you need argument matching, you MUST use ItExpr rather than It
   // planning on improving this for vNext (see below for an alternative in Moq 4.8)
   mock.Protected()
-      .Setup<string>("Execute",
-          ItExpr.IsAny<string>())
-      .Returns("true");
+      .Setup<bool>("Execute",
+          ItExpr.IsAny<bool>())
+      .Returns(true);
   ```
 
 * Moq 4.8 and later allows you to set up protected members through a completely unrelated type that has the same members and thus provides the type information necessary for IntelliSense to work. You can also use this interface to set up protected generic methods and those having by-ref parameters:
