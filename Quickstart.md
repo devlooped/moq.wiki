@@ -148,6 +148,9 @@ mock.SetupAllProperties();
 // Raising an event on the mock
 mock.Raise(m => m.FooEvent += null, new FooEventArgs(fooValue));
 
+// Raising an event on the mock that has sender in handler parameters
+mock.Raise(m => m.FooEvent += null, this, new FooEventArgs(fooValue));
+
 // Raising an event on a descendant down the hierarchy
 mock.Raise(m => m.Child.First.FooEvent += null, new FooEventArgs(fooValue));
 
