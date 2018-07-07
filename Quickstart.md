@@ -1,6 +1,5 @@
 Moq is intended to be simple to use, strongly typed (no magic strings!, and therefore full compiler-verified and refactoring-friendly) and minimalistic (while still fully functional!). 
 
-1
 ## Methods
 
 ```csharp
