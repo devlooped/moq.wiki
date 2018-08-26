@@ -12,3 +12,63 @@ The problem indeed gets triggered by System.Threading.Tasks.Extensions package (
 
 We are looking into this, but if you run into this issue you could use this solution to circumvent the issue.
 For more information see [miq/moq4#566](https://github.com/moq/moq4/issues/566)
+
+## Mocking anonymous types
+Mocking anonymous types can be done through generic helper methods. Since the type is not known before after compilation, generic setup helper methods can be used instead.
+
+```csharp
+public interface IFoo
+{
+    T ReturnSomething<T>();
+    void CallSomething<T>(T item);
+}
+```
+
+* Setting a anonymous return value:
+```csharp
+var mock = new Mock<IFoo>();
+
+//Need to extract type <T> for anonymous setup:
+void SetupReturnSomething<T>(T anonymous)
+{
+    mock.Setup(foo => foo.ReturnSomething<T>()).Returns(anonymous);
+}
+
+SetupReturnSomething(new { Foo = "foo" });
+SetupReturnSomething(new { Bar = "bar" });
+
+//Use helper method to pick the right generic type since there is no parameter on method.
+T ReturnSomething<T>(T anonymous)
+{
+    mock.Object.ReturnSomething<T>();
+}
+
+//Parameter is used only for picking the right generic type.
+Assert.Equal("foo", ReturnSomething(new { Foo = "" }).Foo);
+Assert.Equal("bar", ReturnSomething(new { Bar = "" }).Bar);
+```
+* Setting a anonymous parameter:
+```csharp
+var mock = new Mock<IFoo>();
+
+//Parameter is used only for picking the right generic type for setup.
+void SetupCallSomething<T>(T anonymous)
+{
+    mock.Setup(foo => foo.CallSomething<T>(It.IsAny<T>()));
+}
+
+SetupCallSomething(new { Foo = "" });
+SetupCallSomething(new { Bar = "" });
+
+mock.Object.CallSomething(new { Foo = "foo" });
+mock.Object.CallSomething(new { Bar = "bar" });
+
+//Need to extract type <T> for anonymous verification:
+void VerifyCallSomething<T>(T anonymous)
+{
+    mock.Verify(foo => foo.CallSomething<T>(It.IsAny<T>()), Times.Once);
+}
+
+VerifyCallSomething(new { Foo = "" });
+VerifyCallSomething(new { Bar = "" });
+```
