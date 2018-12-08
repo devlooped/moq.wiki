@@ -356,6 +356,7 @@ mock.As<IDisposable>().Setup(disposable => disposable.Dispose());
 // custom matchers
 mock.Setup(foo => foo.DoSomething(IsLarge())).Throws<ArgumentException>();
 ...
+[Matcher]
 public string IsLarge() 
 { 
   return Match.Create<string>(s => !String.IsNullOrEmpty(s) && s.Length > 100);
