@@ -419,7 +419,7 @@ var context = Mock.Of<ControllerContext>(ctx =>
      ctx.HttpContext.Response.ContentType == "application/xml" &&
      // Chained mock specification
      ctx.HttpContext.GetSection("server") == Mock.Of<ServerSection>(config =>
-         config.Server.ServerUrl == new Uri("http://moqthis.com/api"));
+         config.Server.ServerUrl == new Uri("http://moqthis.com/api")));
 ```
 
 LINQ to Mocks is great for quickly stubbing out dependencies that typically don't need further verification. If you do need to verify later some invocation on those mocks, you can easily retrieve them with `Mock.Get(instance)`.
