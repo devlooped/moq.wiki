@@ -206,8 +206,8 @@ mock.Setup(foo => foo.DoSomething("ping"))
 // callbacks for methods with `ref` / `out` parameters are possible but require some work (and Moq 4.8 or later):
 delegate void SubmitCallback(ref Bar bar);
 
-mock.Setup(foo => foo.Submit(ref It.Ref<Bar>.IsAny)
-    .Callback(new SubmitCallback((ref Bar bar) => Console.WriteLine("Submitting a Bar!"));
+mock.Setup(foo => foo.Submit(ref It.Ref<Bar>.IsAny))
+    .Callback(new SubmitCallback((ref Bar bar) => Console.WriteLine("Submitting a Bar!")));
 ```
 
 ## Verification
