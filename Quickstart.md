@@ -64,15 +64,6 @@ mock.Setup(foo => foo.DoSomething("")).Throws(new ArgumentException("command"));
 var count = 1;
 mock.Setup(foo => foo.GetCount()).Returns(() => count);
 
-
-// returning different values on each invocation
-var mock = new Mock<IFoo>();
-var calls = 0;
-mock.Setup(foo => foo.GetCount())
-	.Returns(() => calls)
-	.Callback(() => calls++);
-// returns 0 on first invocation, 1 on the next, and so on
-Console.WriteLine(mock.Object.GetCount());
 ```
 
 ## Matching Arguments
@@ -179,23 +170,23 @@ var calls = 0;
 var callArgs = new List<string>();
 
 mock.Setup(foo => foo.DoSomething("ping"))
-    .Returns(true)
     .Callback(() => calls++);
+    .Returns(true)
 
 // access invocation arguments
 mock.Setup(foo => foo.DoSomething(It.IsAny<string>()))
-    .Returns(true)
     .Callback((string s) => callArgs.Add(s));
+    .Returns(true)
 
 // alternate equivalent generic method syntax
 mock.Setup(foo => foo.DoSomething(It.IsAny<string>()))
-    .Returns(true)
     .Callback<string>(s => callArgs.Add(s));
+    .Returns(true)
 
 // access arguments for methods with multiple parameters
 mock.Setup(foo => foo.DoSomething(It.IsAny<int>(), It.IsAny<string>()))
-    .Returns(true)
     .Callback<int, string>((i, s) => callArgs.Add(s));
+    .Returns(true)
 
 // callbacks can be specified before and after invocation
 mock.Setup(foo => foo.DoSomething("ping"))
@@ -208,6 +199,15 @@ delegate void SubmitCallback(ref Bar bar);
 
 mock.Setup(foo => foo.Submit(ref It.Ref<Bar>.IsAny))
     .Callback(new SubmitCallback((ref Bar bar) => Console.WriteLine("Submitting a Bar!")));
+
+// returning different values on each invocation
+var mock = new Mock<IFoo>();
+var calls = 0;
+mock.Setup(foo => foo.GetCount())
+	.Callback(() => calls++);
+	.Returns(() => calls)
+// returns 0 on first invocation, 1 on the next, and so on
+Console.WriteLine(mock.Object.GetCount());
 ```
 
 ## Verification
