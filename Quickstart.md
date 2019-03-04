@@ -204,8 +204,8 @@ mock.Setup(foo => foo.Submit(ref It.Ref<Bar>.IsAny))
 var mock = new Mock<IFoo>();
 var calls = 0;
 mock.Setup(foo => foo.GetCount())
-	.Callback(() => calls++);
-	.Returns(() => calls)
+	.Callback(() => calls++)
+	.Returns(() => calls);
 // returns 0 on first invocation, 1 on the next, and so on
 Console.WriteLine(mock.Object.GetCount());
 ```
