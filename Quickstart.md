@@ -170,22 +170,22 @@ var calls = 0;
 var callArgs = new List<string>();
 
 mock.Setup(foo => foo.DoSomething("ping"))
-    .Callback(() => calls++);
+    .Callback(() => calls++)
     .Returns(true)
 
 // access invocation arguments
 mock.Setup(foo => foo.DoSomething(It.IsAny<string>()))
-    .Callback((string s) => callArgs.Add(s));
+    .Callback((string s) => callArgs.Add(s))
     .Returns(true)
 
 // alternate equivalent generic method syntax
 mock.Setup(foo => foo.DoSomething(It.IsAny<string>()))
-    .Callback<string>(s => callArgs.Add(s));
+    .Callback<string>(s => callArgs.Add(s))
     .Returns(true)
 
 // access arguments for methods with multiple parameters
 mock.Setup(foo => foo.DoSomething(It.IsAny<int>(), It.IsAny<string>()))
-    .Callback<int, string>((i, s) => callArgs.Add(s));
+    .Callback<int, string>((i, s) => callArgs.Add(s))
     .Returns(true)
 
 // callbacks can be specified before and after invocation
