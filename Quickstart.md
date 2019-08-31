@@ -390,6 +390,10 @@ public string IsLarge()
    var name = mock.Object.Name;  // => "?"
    ```
 
+----
+**Note**: When you pass the mock for consumption, you must pass `mock.Object`, not `mock` itself.
+
+
 ### Matching Generic Type Arguments _(Moq 4.13+)_
 
 ```csharp
@@ -413,11 +417,6 @@ mock.Setup(m => m.M1<It.IsSubtype<T>>()).Returns(true);
 mock.Setup(m => m.M2(It.IsAny<It.IsAnyType>())).Returns(true);
 mock.Setup(m => m.M2(It.IsAny<It.IsSubtype<T>>())).Returns(true);
 ```
-
-
-
-----
-**Note**: When you pass the mock for consumption, you must pass `mock.Object`, not `mock` itself.
 
 ## LINQ to Mocks
 
