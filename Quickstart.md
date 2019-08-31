@@ -89,6 +89,30 @@ mock.Setup(foo => foo.Add(It.IsInRange<int>(0, 10, Range.Inclusive))).Returns(tr
 mock.Setup(x => x.DoSomethingStringy(It.IsRegex("[a-d]+", RegexOptions.IgnoreCase))).Returns("foo");
 ```
 
+## Matching Generic Type Arguments _(Moq 4.13+)_
+
+```csharp
+public interface IFoo
+{
+    bool M1<T>();
+    bool M2<T>(T arg);
+}
+
+var mock = new Mock<IFoo>();
+```
+
+```csharp
+// matches any type argument:
+mock.Setup(m => m.M1<It.IsAnyType>()).Returns(true);
+
+// matches only type arguments that are subtypes of / implement T:
+mock.Setup(m => m.M1<It.IsSubtype<T>>()).Returns(true);
+
+// use of type matchers is allowed in the argument list:
+mock.Setup(m => m.M2(It.IsAny<It.IsAnyType>())).Returns(true);
+mock.Setup(m => m.M2(It.IsAny<It.IsSubtype<T>>())).Returns(true);
+```
+
 ## Properties
 
 ```csharp
