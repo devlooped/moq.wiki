@@ -135,6 +135,10 @@ mock.SetupAllProperties();
 ## Events
 
 ```csharp
+// Setting up an event's `add` and `remove` accessors (requires Moq 4.13 or later):
+mock.SetupAdd(m => m.FooEvent += It.IsAny<EventHandler>())...;
+mock.SetupRemove(m => m.FooEvent -= It.IsAny<EventHandler>())...;
+
 // Raising an event on the mock
 mock.Raise(m => m.FooEvent += null, new FooEventArgs(fooValue));
 
@@ -235,6 +239,10 @@ mock.VerifySet(foo => foo.Name ="foo");
 
 // Verify setter with an argument matcher
 mock.VerifySet(foo => foo.Value = It.IsInRange(1, 5, Range.Inclusive));
+
+// Verify event accessors (requires Moq 4.13 or later):
+mock.VerifyAdd(foo => foo.FooEvent += It.IsAny<EventHandler>());
+mock.VerifyRemove(foo => foo.FooEvent += It.IsAny<EventHandler>());
 
 // Verify that no other invocations were made other than those already verified (requires Moq 4.8 or later)
 mock.VerifyNoOtherCalls();
