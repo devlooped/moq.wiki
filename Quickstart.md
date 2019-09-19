@@ -212,13 +212,13 @@ mock.Setup(foo => foo.GetCount())
 	.Returns(() => calls);
 // returns 0 on first invocation, 1 on the next, and so on
 Console.WriteLine(mock.Object.GetCount());
-```
 
 // access invocation arguments and set to mock setup property
 mock.SetupProperty(foo=>foo.Bar);
 mock.Setup(foo => foo.DoSomething(It.IsAny<string>()))
     .Callback((string s) => mock.Object.Bar=s)
     .Returns(true);
+```
 
 ## Verification
 
