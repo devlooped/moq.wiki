@@ -313,6 +313,22 @@ mock.VerifyNoOtherCalls();
       .Throws(new InvalidOperationException());  // will be thrown on 5th invocation
   ```
 
+* Setting up a member to verify that a set of calls happened in sequence:
+
+  ```csharp
+  var mock = new Mock<IFoo>(MockBehavior.Strict);
+  var sequence = new MockSequence();
+
+  _fooService.InSequence(sequence).Setup(x => x.FooMethod(a)).ReturnsAsync(b);
+  _barService.InSequence(sequence).Setup(x => x.BarMethod(c)).ReturnsAsync(d);
+  _bazService.InSequence(sequence).Setup(x => x.BazMethod(e)).ReturnsAsync(f);
+
+  // In your test, if the system under test calls fooService then barService 
+  // then bazService's methods, the test will pass.
+  // Otherwise if it calls them in a different order than they were set up,
+  // you will get a test failure specifying that it was missing a corresponding setup
+  ```
+
 * Setting expectations for protected members (you can't get IntelliSense for these, so you access them using the member name as a string):
 
   ```csharp
