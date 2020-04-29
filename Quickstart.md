@@ -126,7 +126,7 @@ foo.Name = "bar";
 Assert.Equal("bar", foo.Name);
 ```
 
-* Stub all properties on a mock (not available on Silverlight):
+* Stub all properties on a mock:
 
 ```csharp
 mock.SetupAllProperties();
