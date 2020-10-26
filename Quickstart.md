@@ -329,29 +329,39 @@ mock.VerifyNoOtherCalls();
   // you will get a test failure specifying that it was missing a corresponding setup
   ```
 
-* Setting expectations for protected members (you can't get IntelliSense for these, so you access them using the member name as a string):
+* Setting expectations for protected members (you can't get IntelliSense for these, so you access them using the member name as a string).
+  Assuming the following class with a protected function should be mocked:
+  ```csharp
+  public class CommandBase {
+      protected int Execute();            // (1) 
+      protected bool Execute(string arg); // (2)
+  }
+  ```
 
   ```csharp
   // at the top of the test fixture
   using Moq.Protected;
   
-  // in the test
+  // In the test, mocking the `int Execute()` method (1) 
   var mock = new Mock<CommandBase>();
   mock.Protected()
        .Setup<int>("Execute")
        .Returns(5);
   
-  // if you need argument matching, you MUST use ItExpr rather than It
+  // If you need argument matching, you MUST use ItExpr rather than It
   // planning on improving this for vNext (see below for an alternative in Moq 4.8)
+  // Mocking the `bool Execute(string arg)` method (2)
   mock.Protected()
       .Setup<bool>("Execute",
           ItExpr.IsAny<string>())
       .Returns(true);
   ```
 
-* Moq 4.8 and later allows you to set up protected members through a completely unrelated type that has the same members and thus provides the type information necessary for IntelliSense to work. You can also use this interface to set up protected generic methods and those having by-ref parameters:
+* Moq 4.8 and later allows you to set up protected members through a completely unrelated type that has the same members and thus provides the type information necessary for IntelliSense to work. Pickin up the example from the bullet point above, you can also use this interface to set up protected generic methods and those having by-ref parameters:
 
    ```csharp
+   // Completely unrelated Interface (CommandBase is not derived from it) only created for the test.
+   // It contains a method with an identical method signature to the protected method in the actual class which should be mocked
    interface CommandBaseProtectedMembers
    {
        bool Execute(string arg);
