@@ -1,1 +1,1 @@
-Check out the [Quickstart](/Moq/moq4/wiki/Quickstart), look for answers in the [FAQ](/Moq/moq4/wiki/Faq), or dive into the [API docs](http://www.nudoq.org/#!/Projects/Moq)
+Check out the [Quickstart](/Moq/moq4/wiki/Quickstart), or look for answers in the [FAQ](/Moq/moq4/wiki/Faq).
