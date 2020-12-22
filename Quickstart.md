@@ -446,6 +446,14 @@ public interface IFoo
 var mock = new Mock<IFoo>();
 ```
 
+Generic arguments are matched using the usual type polymorphism rules, so if you want to match any type, you can simply use `object` as type argument in many cases:
+
+```csharp
+mock.Setup(m => m.M1<object>()).Returns(true);
+```
+
+In some situations, that might not work. Starting with Moq 4.13, you can use explicit type matchers, e.g. `It.IsAnyType` which is essentially a placeholder for a type (just like `It.IsAny<T>()` is a placeholder for any value):
+
 ```csharp
 // matches any type argument:
 mock.Setup(m => m.M1<It.IsAnyType>()).Returns(true);
@@ -456,13 +464,6 @@ mock.Setup(m => m.M1<It.IsSubtype<T>>()).Returns(true);
 // use of type matchers is allowed in the argument list:
 mock.Setup(m => m.M2(It.IsAny<It.IsAnyType>())).Returns(true);
 mock.Setup(m => m.M2(It.IsAny<It.IsSubtype<T>>())).Returns(true);
-```
-
-### Matching Generic Type Arguments _(< Moq 4.13)_
-
-Use object as type argument if you want to match any type. It could be an equivalent of `It.IsAnyType` in Moq 4.13+
-```csharp
-mock.Setup(m => m.M1<object>()).Returns(true);
 ```
 
 ## LINQ to Mocks
