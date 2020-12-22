@@ -458,6 +458,13 @@ mock.Setup(m => m.M2(It.IsAny<It.IsAnyType>())).Returns(true);
 mock.Setup(m => m.M2(It.IsAny<It.IsSubtype<T>>())).Returns(true);
 ```
 
+### Matching Generic Type Arguments _(< Moq 4.13)_
+
+Use object as type argument if you want to match any type. It could be an equivalent of `It.IsAnyType` in Moq 4.13+
+```csharp
+mock.Setup(m => m.M1<object>()).Returns(true);
+```
+
 ## LINQ to Mocks
 
 Moq is the one and only mocking framework that allows specifying mock behavior via declarative specification queries. You can think of LINQ to Mocks as:
