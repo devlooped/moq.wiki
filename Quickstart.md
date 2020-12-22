@@ -434,7 +434,7 @@ public string IsLarge()
 **Note**: When you pass the mock for consumption, you must pass `mock.Object`, not `mock` itself.
 
 
-### Matching Generic Type Arguments _(Moq 4.13+)_
+### Matching Generic Type Arguments
 
 ```csharp
 public interface IFoo
@@ -451,6 +451,8 @@ Generic arguments are matched using the usual type polymorphism rules, so if you
 ```csharp
 mock.Setup(m => m.M1<object>()).Returns(true);
 ```
+
+#### Type matchers (Moq 4.13+)
 
 In some situations, that might not work. Starting with Moq 4.13, you can use explicit type matchers, e.g. `It.IsAnyType` which is essentially a placeholder for a type (just like `It.IsAny<T>()` is a placeholder for any value):
 
