@@ -1,5 +1,21 @@
 Moq is intended to be simple to use, strongly typed (no magic strings!, and therefore full compiler-verified and refactoring-friendly) and minimalistic (while still fully functional!). 
 
+# Outline
+
+* [Methods](#methods)
+* [Matching Arguments](#matching-arguments)
+* [Properties](#properties)
+* [Events](#events)
+* [Callbacks](#callbacks)
+* [Verification](#verification)
+* [Customizing Mock Behavior](#customizing-mock-behavior)
+* [Async Methods](#async-methods)
+* [Miscellaneous](#miscellaneous)
+* [Advanced Features](#advanced-features)
+   * [Matching Generic Type Arguments](#matching-generic-type-arguments)
+      * [Type Matchers](#type-matchers-moq-413)
+* [LINQ to Mocks](#linq-to-mocks)
+
 ## Methods
 
 ```csharp
@@ -305,7 +321,7 @@ mock.VerifyNoOtherCalls();
   ```
 
 
-## Async methods
+## Async Methods
 
 There are several ways to set up "async" methods (e.g. methods returning a `Task<T>` or `ValueTask<T>`):
 
