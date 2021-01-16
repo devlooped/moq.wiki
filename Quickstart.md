@@ -3,13 +3,13 @@ Moq is intended to be simple to use, strongly typed (no magic strings!, and ther
 # Outline
 
 * [Methods](#methods)
+   * [Async Methods](#async-methods)
 * [Matching Arguments](#matching-arguments)
 * [Properties](#properties)
 * [Events](#events)
 * [Callbacks](#callbacks)
 * [Verification](#verification)
 * [Customizing Mock Behavior](#customizing-mock-behavior)
-* [Async Methods](#async-methods)
 * [Miscellaneous](#miscellaneous)
 * [Advanced Features](#advanced-features)
    * [Matching Generic Type Arguments](#matching-generic-type-arguments)
@@ -85,6 +85,29 @@ mock.Setup(foo => foo.GetCount()).Returns(() => count);
 // async methods (see below for more about async):
 mock.Setup(foo => foo.DoSomethingAsync().Result).Returns(true);
 ```
+
+
+### Async Methods
+
+There are several ways to set up "async" methods (e.g. methods returning a `Task<T>` or `ValueTask<T>`):
+
+* Starting with Moq 4.16, you can simply `mock.Setup` the returned task's `.Result` property. This works in nearly all setup and verification expressions:
+
+   ```csharp
+   mock.Setup(foo => foo.DoSomethingAsync().Result).Returns(true);
+   ```
+
+* In earlier versions, use setup helper methods like `setup.ReturnsAsync`, `setup.ThrowsAsync` where they are available:
+
+   ```csharp
+   mock.Setup(foo => foo.DoSomethingAsync()).ReturnsAsync(true);
+   ```
+
+* (You could also do the following, but that will trigger a compiler warning about synchronous execution of the async lambda:)
+
+   ```csharp
+   mock.Setup(foo => foo.DoSomethingAsync()).Returns(async () => 42);
+   ```
 
 
 ## Matching Arguments
@@ -319,29 +342,6 @@ mock.VerifyNoOtherCalls();
   // Verify all verifiable expectations on all mocks created through the repository
   repository.Verify();
   ```
-
-
-## Async Methods
-
-There are several ways to set up "async" methods (e.g. methods returning a `Task<T>` or `ValueTask<T>`):
-
-* Starting with Moq 4.16, you can simply `mock.Setup` the returned task's `.Result` property. This works in nearly all setup and verification expressions:
-
-   ```csharp
-   mock.Setup(foo => foo.DoSomethingAsync().Result).Returns(true);
-   ```
-
-* In earlier versions, use setup helper methods like `setup.ReturnsAsync`, `setup.ThrowsAsync` where they are available:
-
-   ```csharp
-   mock.Setup(foo => foo.DoSomethingAsync()).ReturnsAsync(true);
-   ```
-
-* (You could also do the following, but that will trigger a compiler warning about synchronous execution of the async lambda:)
-
-   ```csharp
-   mock.Setup(foo => foo.DoSomethingAsync()).Returns(async () => 42);
-   ```
 
 
 ## Miscellaneous
