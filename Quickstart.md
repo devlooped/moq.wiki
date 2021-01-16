@@ -14,6 +14,7 @@ public interface IFoo
     int Value { get; set; }
     bool DoSomething(string value);
     bool DoSomething(int number, string value);
+    Task<bool> DoSomethingAsync();
     string DoSomethingStringy(string value);
     bool TryParse(string value, out string outputValue);
     bool Submit(ref Bar bar);
@@ -64,7 +65,11 @@ mock.Setup(foo => foo.DoSomething("")).Throws(new ArgumentException("command"));
 var count = 1;
 mock.Setup(foo => foo.GetCount()).Returns(() => count);
 
+
+// async methods (see below for more about async):
+mock.Setup(foo => foo.DoSomethingAsync().Result).Returns(true);
 ```
+
 
 ## Matching Arguments
 
@@ -298,6 +303,30 @@ mock.VerifyNoOtherCalls();
   // Verify all verifiable expectations on all mocks created through the repository
   repository.Verify();
   ```
+
+
+## Async methods
+
+There are several ways to set up "async" methods (e.g. methods returning a `Task<T>` or `ValueTask<T>`):
+
+* Starting with Moq 4.16, you can simply `mock.Setup` the returned task's `.Result` property. This works in nearly all setup and verification expressions:
+
+   ```csharp
+   mock.Setup(foo => foo.DoSomethingAsync().Result).Returns(true);
+   ```
+
+* In earlier versions, use setup helper methods like `setup.ReturnsAsync`, `setup.ThrowsAsync` where they are available:
+
+   ```csharp
+   mock.Setup(foo => foo.DoSomethingAsync()).ReturnsAsync(true);
+   ```
+
+* (You could also do the following, but that will trigger a compiler warning about synchronous execution of the async lambda:)
+
+   ```csharp
+   mock.Setup(foo => foo.DoSomethingAsync()).Returns(async () => 42);
+   ```
+
 
 ## Miscellaneous
 
