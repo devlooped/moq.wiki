@@ -24,7 +24,7 @@ public interface IFoo
 }
 ```
 
-* Setting a anonymous return value:
+* Setting an anonymous return value:
 ```csharp
 var mock = new Mock<IFoo>();
 
@@ -47,7 +47,7 @@ T ReturnSomething<T>(T anonymous)
 Assert.Equal("foo", ReturnSomething(new { Foo = "" }).Foo);
 Assert.Equal("bar", ReturnSomething(new { Bar = "" }).Bar);
 ```
-* Setting a anonymous parameter:
+* Setting an anonymous parameter:
 ```csharp
 var mock = new Mock<IFoo>();
 
