@@ -378,8 +378,8 @@ mock.VerifyNoOtherCalls();
   Assuming the following class with a protected function should be mocked:
   ```csharp
   public class CommandBase {
-      protected int Execute();            // (1) 
-      protected bool Execute(string arg); // (2)
+      protected virtual int Execute();            // (1) 
+      protected virtual bool Execute(string arg); // (2)
   }
   ```
 
