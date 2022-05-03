@@ -361,7 +361,9 @@ mock.VerifyNoOtherCalls();
 * Setting up a member to verify that a set of calls happened in sequence:
 
   ```csharp
-  var mock = new Mock<IFoo>(MockBehavior.Strict);
+  var _fooService = new Mock<IFoo>(MockBehavior.Strict);
+  var _barService = new Mock<IBar>(MockBehavior.Strict);
+  var _bazService = new Mock<IBaz>(MockBehavior.Strict);
   var sequence = new MockSequence();
 
   _fooService.InSequence(sequence).Setup(x => x.FooMethod(a)).ReturnsAsync(b);
