@@ -537,7 +537,7 @@ var services = Mock.Of<IServiceProvider>(sp =>
 ControllerContext context = Mock.Of<ControllerContext>(ctx =>
      ctx.HttpContext.User.Identity.Name == "kzu" &&
      ctx.HttpContext.Request.IsAuthenticated == true &&
-     ctx.HttpContext.Request.Url == new Uri("http://moqthis.com") &&
+     ctx.HttpContext.Request.Url == new Uri("http://moq.github.io/moq4/") &&
      ctx.HttpContext.Response.ContentType == "application/xml");
 
 // Setting up multiple chained mocks:
