@@ -18,6 +18,8 @@ Moq is intended to be simple to use, strongly typed (no magic strings!, and ther
 
 ## Methods
 
+Definitions for the following examples:
+
 ```csharp
 using Moq;
 
@@ -48,8 +50,11 @@ public class Baz
 {
     public virtual string Name { get; set; }
 }
+```
 
+You can setup the behavior of any of a mock's overridable methods using `Setup`, combined with e.g. `Returns` (so they return a value) or `Throws` (so they throw an exception):
 
+```csharp
 var mock = new Mock<IFoo>();
 mock.Setup(foo => foo.DoSomething("ping")).Returns(true);
 
