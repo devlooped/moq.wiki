@@ -77,13 +77,15 @@ VerifyCallSomething(new { Bar = "" });
 Moq creates an implementation of the mocked type. If the type is an interface, it creates a class that implements the interface. If the type is a class, it creates an inherited class, and the members of that inherited class call the base class. But in order to do that it has to override the members. If a class has members that can't be overridden (they aren't virtual, abstract) then Moq can't override them to add its own behaviors.
 
 In this case there's no need to mock **PagingOptions **because it's easy to use a real one. Instead of this:
-
-`var mockPagingOptions = new Mock<PagingOptions>();`
-`mockPagingOptions.Setup(po => po.Limit).Returns(25);`
-`mockPagingOptions.Setup(po => po.Offset).Returns(0);`
+```csharp
+var mockPagingOptions = new Mock<PagingOptions>();
+mockPagingOptions.Setup(po => po.Limit).Returns(25);
+mockPagingOptions.Setup(po => po.Offset).Returns(0);
+```
 Do this:
-
-`var pagingOptions = new PagingOptions { Limit = 25, Offset = 0 };`
+```csharp
+var pagingOptions = new PagingOptions { Limit = 25, Offset = 0 };
+```
 How do we determine whether or not to mock something? Generally speaking, we mock something if we don't want to include the concrete runtime implementation in our test. We want to test one class not both at the same time.
 
 But in this case **PagingOptions **is just a class that holds some data. There's really no point in mocking it. It's just as easy to use the real thing.
