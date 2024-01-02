@@ -351,6 +351,14 @@ mock.VerifyNoOtherCalls();
 
 ## Miscellaneous
 
+* Resetting between tests
+
+  ```csharp
+  // Resets setups, configured default return values, registered 
+  // event handlers, and all recorded invocations
+  mock.Reset();
+  ```
+
 * Setting up a member to return different values / throw exceptions on sequential calls:
 
   ```csharp
