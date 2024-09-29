@@ -88,7 +88,7 @@ var pagingOptions = new PagingOptions { Limit = 25, Offset = 0 };
 ```
 How do we determine whether or not to mock something? Generally speaking, we mock something if we don't want to include the concrete runtime implementation in our test. We want to test one class not both at the same time.
 
-But in this case **PagingOptions **is just a class that holds some data. There's really no point in mocking it. It's just as easy to use the real thing.
+But in this case **PagingOptions** is just a class that holds some data. There's really no point in mocking it. It's just as easy to use the real thing.
 
 ## Non-overridable members may not be used in setup / verification expressions
 From the second unit test you tried, when you create instance of SearchViewModel, there is no initialize of _productionOrderService.
